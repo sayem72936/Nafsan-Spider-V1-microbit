@@ -392,3 +392,5 @@ licensed **CC BY-NC-SA 4.0: non-commercial use only**. You may build, change and
 personal, school and club use, as long as you credit NAFSAN ROBOTICS and share your changes the same
 way. Selling parts, kits, robots or files, or using the code or designs commercially, needs written
 permission. See [LICENSE](LICENSE).
+
+BBC micro:bit is a trademark of the Micro:bit Educational Foundation. NAFSAN ROBOTICS is not connected with or endorsed by the Foundation.
