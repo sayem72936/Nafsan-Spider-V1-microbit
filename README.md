@@ -98,12 +98,13 @@ over I2C. It reads the HC-SR04P 10 times a second, and it talks to the phone ove
 
 ## 3. Printing
 
-Two jobs. Both files are in `STL/`, laid out for a **200 × 200 mm bed** (each layout fits inside 190 × 190 mm), every part in its print orientation:
+Two jobs, plus the small electronics carrier. The files are in `STL/`, laid out for a **200 × 200 mm bed** (each layout fits inside 190 × 190 mm), every part in its print orientation:
 
 | File | On the bed | Supports |
 |---|---|---|
 | `NAFSAN_SPIDER_BED_1_plate_2legs.stl` | Body plate + 2 legs | none |
 | `NAFSAN_SPIDER_BED_2_shell_4hips_2legs.stl` | Body shell (roof down) + 4 hips + 2 legs | none |
+| `NAFSAN_electronics_carrier.stl` | Electronics carrier (flat side down) | none |
 
 | Bed 1 | Bed 2 |
 |---|---|
@@ -112,6 +113,7 @@ Two jobs. Both files are in `STL/`, laid out for a **200 × 200 mm bed** (each l
 **Settings:** PLA or PETG, 0.2 mm layers, 3 walls, 25 % infill (use 40 % for the legs and hips if
 your slicer allows per-object settings). No supports, no brim needed.
 
+- **The electronics carrier** (`STL/NAFSAN_electronics_carrier.stl`, about 14 g) holds the micro:bit breakout, the PCA9685 and the AMS1117. Print it flat side down, rails and fence up. It is small, so it can go on the same bed as another job if there is room.
 - The horn pockets are on the bed side of the hips and legs. Turn on elephant-foot compensation so the pockets keep their size.
 - The roof lettering and the micro:bit slot are on the first layer of bed 2. Level the bed well.
 
