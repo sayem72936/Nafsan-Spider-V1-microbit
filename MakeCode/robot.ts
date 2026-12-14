@@ -1,11 +1,11 @@
 // ============================================================================
 //  NAFSAN SPIDER V1 - micro:bit edition: 4-legged walking robot, Bluetooth LE
 // ============================================================================
-//  Hardware : BBC micro:bit V2 on a DFRobot micro:Driver (DFR0548)
+//  Hardware : BBC micro:bit V2 on a micro:bit breakout board + a PCA9685 16-channel servo board
 //             8 x SG90 servos on S1..S8:  S1 FL hip  S2 FL knee  S3 FR hip  S4 FR knee
 //                                         S5 RL hip  S6 RL knee  S7 RR hip  S8 RR knee
 //             HC-SR04P eyes: TRIG -> P1, ECHO -> P2 (3V3 / GND from the same headers)
-//             2 x 18650 -> switch -> 5 V 3 A buck -> micro:Driver power terminal
+//             2 x 18650 -> switch -> breakout power (micro:bit) and 5 V 3 A buck -> PCA9685 V+ (servos)
 //  Phone app: PhoneApp/NafsanSpider_Controller.html (Web Bluetooth), or any
 //             Bluetooth UART app that sends the characters below + newline.
 //

@@ -2,10 +2,10 @@
 """
 NAFSAN SPIDER V1 - parametric 3D model generator
 ================================================
-4-legged walking robot - micro:bit edition: BBC micro:bit V2 on a DFRobot micro:Driver expansion
-board (DFR0548: 8 servo headers, 4 motor outputs), 8 x SG90 micro servos (2 per leg: hip swing +
+4-legged walking robot - micro:bit edition: BBC micro:bit V2 on a DFRobot electronics carrier expansion
+board (PCA9685: 8 servo headers, 4 motor outputs), 8 x SG90 micro servos (2 per leg: hip swing +
 leg lift), Bluetooth LE built into the micro:bit, HC-SR04P (3.3 V) ultrasonic "eyes",
-2 x 18650 cells + 5 V / 3 A buck converter feeding the micro:Driver (servos + micro:bit).
+2 x 18650 cells + 5 V / 3 A buck converter feeding the electronics carrier (servos + micro:bit).
 
 Run:   python spider_generator.py          (writes CAD/build/*.stl and Images/*.png)
 Then:  python check_fit.py                  (fit / collision tests - must say ALL CHECKS PASSED)
@@ -16,7 +16,7 @@ All dimensions in millimetres.  Coordinate system of the assembled robot:
   x = forward, y = left, z = up, z = 0 is the UNDERSIDE of the body plate.
 
 Printed parts (all legs are identical, all hips are identical - print 4 of each):
-  body plate  - holds the 4 hip servos, the battery (underneath) and the micro:Driver board (on top)
+  body plate  - holds the 4 hip servos, the battery (underneath) and the electronics carrier board (on top)
   body shell  - cover with the HC-SR04 "head", power switch, roof branding, a roof slot the
                 micro:bit stands up through and a rear window onto its LED display and A / B buttons
   hip x4      - on the hip servo horn; carries the leg-lift (knee) servo
@@ -32,6 +32,7 @@ import numpy as np
 from manifold3d import CrossSection, FillRule, JoinType, Manifold, OpType
 
 import mb_hw
+import lego
 import text3d
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -67,6 +68,11 @@ PLATE_X, PLATE_Y, PLATE_R, PLATE_T = 61.0, 55.0, 15.0, 3.5
 HIP_X, HIP_Y = 46.0, 40.0          # hip axes at (+-HIP_X, +-HIP_Y)
 M3, M3_TAP = 3.4, 2.6
 
+# ---- brick-compatible mounts (fit LEGO(R) bricks, see lego.py) ----
+# The shell prints roof-down, so its studs are SUNK: they stand in a pocket, tops flush with the roof.
+ROOF_MOUNT = (-2.5, 0.0, 0.0)                 # 2 x 4 studs in the roof, between the micro:bit slot and the text
+UNDER_MOUNT = (50.0, 0.0, 0.0)               # 2 x 4 sockets under the plate, below the head
+
 # ---- legs ----
 ARM_BOT, ARM_TOP = -(HORN_T + 0.2), 3.0   # hip arm, relative to the hip horn's top face
 R_KNEE = 28.0                     # hip axis -> knee axis
@@ -79,19 +85,19 @@ LEG_OUT = 5.0                     # leg thickness outside the horn pocket
 # ---- electronics (for the fit tests and the board pads) ----
 SR04_PCB = (45.0, 20.0, 1.6)      # HC-SR04 board
 SR04_EYE_R, SR04_EYE_DY, SR04_EYE_L = 8.0, 13.0, 12.0
-MB_CX, MB_CY, MB_ROT = 0.0, 0.0, -90.0   # micro:Driver centre; rot -90: the micro:bit display faces the rear
-PAD_H = 7.5                       # board rests on 4 pads (foam tape), clear of the hip servo tops
-Z_MB = PLATE_T + PAD_H            # underside of the micro:Driver PCB
+MB_CX, MB_CY, MB_ROT = -2.0, 0.0, -90.0   # electronics carrier centre; rot -90: the micro:bit display faces the rear
+PAD_H = 4.5                       # board rests on 4 pads (foam tape), clear of the hip servo tops
+Z_MB = PLATE_T + PAD_H            # underside of the electronics carrier PCB
 BATT = (77.0, 41.0, 21.0)         # 2 x 18650 holder
 STRAP_X = 10.0
 
 # ---- shell ----
 SHELL_H = 54.0
 WALL = 2.4
-SHELL_BASE = dict(x0=-52.0, x1=52.0, y=40.0, cf=72.0, cr=72.0)   # cf/cr: |x|+|y| limit front/rear
-SHELL_TOP = dict(x0=-40.0, x1=52.0, y=30.0, cf=66.0, cr=58.0)
+SHELL_BASE = dict(x0=-52.0, x1=52.0, y=44.0, cf=72.0, cr=72.0)   # cf/cr: |x|+|y| limit front/rear
+SHELL_TOP = dict(x0=-40.0, x1=52.0, y=34.0, cf=66.0, cr=58.0)
 HEAD = dict(x0=34.0, x1=52.0, y=25.5, z=27.5)                    # front "head" that holds the HC-SR04
-SHELL_POSTS = [(20.0, 34.0), (20.0, -34.0), (-20.0, 34.0), (-20.0, -34.0)]
+SHELL_POSTS = [(28.0, 38.0), (28.0, -38.0), (-28.0, 38.0), (-28.0, -38.0)]
 SWITCH = (29.0, 0.0, 13.2, 19.2)   # KCD1 mini rocker cut-out (x, y, size x, size y) - front of the roof
 SR04_X = 44.0                      # front face of the HC-SR04 board
 
@@ -251,7 +257,7 @@ def T_leg(knee=0.0):
 def body_plate():
     p = extrude(rrect(-PLATE_X, PLATE_X, -PLATE_Y, PLATE_Y, PLATE_R), 0, PLATE_T)
     # board pads (foam tape)
-    # 4 pads for the micro:Driver (foam tape) - clear of the hip servos, which reach under the board corners
+    # 4 pads for the electronics carrier (foam tape) - clear of the hip servos, which reach under the board corners
     pads = [extrude(rrect(sx * 20 - 6, sx * 20 + 6, sy * 17 - 3.5, sy * 17 + 3.5, 1.5), PLATE_T - 0.5, Z_MB)
             for sx in (1, -1) for sy in (1, -1)]
     p = union([p] + pads)
@@ -270,7 +276,7 @@ def body_plate():
                                      sy * 22.75 + 1.25, 1.2), -1, PLATE_T + 1))
     cut.append(extrude(rrect(-47.5, -40.5, -7.0, 7.0, 3.4), -1, PLATE_T + 1))           # battery / power wires
     cut += [cyl_z(x, y, -1, PLATE_T + 1, M3 / 2) for x, y in SHELL_POSTS]
-    return p - union(cut)
+    return lego.cut_sockets(p - union(cut), UNDER_MOUNT[0], UNDER_MOUNT[1], 0.0, UNDER_MOUNT[2])
 
 
 @lru_cache(maxsize=None)
@@ -341,7 +347,7 @@ def roof_badge():
             return lambda u, v: (base + v, -u)
         cs = CrossSection([[place(14.0)(u, v) for u, v in c] for c in text3d.text_outline(BRAND, 8.0, "ariblk.ttf", 0.06)[0]],
                           FillRule.NonZero)
-        cs = cs + CrossSection([[place(-2.0)(u, v) for u, v in c] for c in
+        cs = cs + CrossSection([[place(7.0)(u, v) for u, v in c] for c in
                                 text3d.text_outline(MODEL, 5.5, "arialbd.ttf", 0.25)[0]], FillRule.NonZero)
         return cs
     except (FileNotFoundError, ValueError, KeyError):
@@ -391,7 +397,7 @@ def body_shell():
     badge = roof_badge()
     if badge is not None:
         cut.append(extrude(badge, top - ENGRAVE, top + 1))
-    return s - union(cut)
+    return lego.add_sunk_studs(s - union(cut), ROOF_MOUNT[0], ROOF_MOUNT[1], top, ROOF_MOUNT[2])
 
 
 # ============================ HARDWARE (for tests and pictures) ============
@@ -403,7 +409,7 @@ def hw_static():
     bx, by, bz = BATT
     H.append(("battery", box(-bx / 2, bx / 2, -by / 2, by / 2, -bz, 0)))
     H.append(("buck", box(-11, 11, -42, -25, -6, 0)))
-    H.append(("board", union([m for _, m in mb_hw.parts(MB_CX, MB_CY, Z_MB, MB_ROT)])))  # micro:Driver + micro:bit
+    H.append(("board", union([m for _, m in mb_hw.parts(MB_CX, MB_CY, Z_MB, MB_ROT)])))  # electronics carrier + micro:bit
     pcb_l, pcb_h, pcb_t = SR04_PCB
     sr = [box(SR04_X - pcb_t, SR04_X, -pcb_l / 2, pcb_l / 2, PLATE_T, PLATE_T + pcb_h),
           box(SR04_X - pcb_t - 3.0, SR04_X - pcb_t, -16, 16, PLATE_T + 2, PLATE_T + pcb_h - 2),   # back chips
@@ -427,7 +433,7 @@ def hw_static():
 
 @lru_cache(maxsize=None)
 def board_detail():
-    """The micro:Driver + micro:bit in true colours, for the pictures: list of (Manifold, colour)."""
+    """The electronics carrier + micro:bit in true colours, for the pictures: list of (Manifold, colour)."""
     col = mb_hw.colours()
     return [(m, col[k]) for k, m in mb_hw.parts(MB_CX, MB_CY, Z_MB, MB_ROT)]
 

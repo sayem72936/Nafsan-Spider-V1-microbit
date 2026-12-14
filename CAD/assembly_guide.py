@@ -130,7 +130,7 @@ def hw(*names):
 
 
 def MB(u, v, w):
-    """Point on the micro:Driver / micro:bit (board frame, see mb_hw.py) in robot coordinates."""
+    """Point on the electronics carrier / micro:bit (board frame, see mb_hw.py) in robot coordinates."""
     return tuple(g.mb_hw.to_robot(u, v, w, g.MB_CX, g.MB_CY, g.Z_MB, g.MB_ROT))
 
 
@@ -191,7 +191,7 @@ def main():
         ("Body shell|printed, orange - head at the front", (-30, 30, TOP + S + 26 - 6)),
         ("Rocker switch|clips into the roof", (g.SWITCH[0], 0, TOP + S + 26 + 2)),
         ("HC-SR04 'eyes'|slides into the head", (g.SR04_X + 50 + 6, -g.SR04_EYE_DY, g.PLATE_T + 50)),
-        ("micro:Driver + micro:bit|on the 4 raised pads", add(MB(0, g.mb_hw.SOCKET_Y, g.mb_hw.MB_TOP - 6), (0, 0, 26))),
+        ("electronics carrier + micro:bit|on the 4 raised pads", add(MB(0, g.mb_hw.SOCKET_Y, g.mb_hw.MB_TOP - 6), (0, 0, 26))),
         ("Body plate|printed, dark", (-35, -45, g.PLATE_T)),
         ("Hip servo x4 (SG90)|in the plate windows, shaft up", hip_pt("RR", servo_top)),
         ("Hip part x4|printed - holds the knee servo", add(knee_pt("RL", dr=-14, dz=-g.Z_KN), radial("RL") * 26 + (0, 0, 22))),
@@ -214,7 +214,7 @@ def main():
         ("Ears rest on the plate|2 ear screws each (come with the servo)", add(ear, (0, 0, lift))),
         ("Cable down the oval hole|just inside the window", tuple(cab)),
         ("Window|servo case drops in from the top", (xf - 2, yf + 3, g.PLATE_T)),
-        ("4 raised pads|for the micro:Driver (step 3)", (20, 17, g.PLATE_T + g.PAD_H)),
+        ("4 raised pads|for the electronics carrier (step 3)", (20, 17, g.PLATE_T + g.PAD_H)),
         ("Same for all 4 corners", hip_pt("RL", servo_top)),
     ], az=-35, el=30)
 
@@ -229,10 +229,10 @@ def main():
 
     # ------------------------------------------------------------------ 3. board
     it = plate() + sum([hip_servo(lg) for lg in ALL4], []) + hw("battery", "buck") + shift(hw("board"), (0, 0, 28))
-    shot(it, "guide_03_board.png", "Step 3 - micro:Driver board + micro:bit", [
-        ("micro:Driver (DFR0548)|foam tape on the 4 pads", add(MB(15, 0, 2), (0, 0, 28))),
+    shot(it, "guide_03_board.png", "Step 3 - electronics carrier board + micro:bit", [
+        ("electronics carrier|breakout + PCA9685 on foam tape", add(MB(15, 0, 2), (0, 0, 28))),
         ("micro:bit in its socket|display facing the REAR", add(MB(-10, g.mb_hw.SOCKET_Y, 30), (0, 0, 28))),
-        ("Servo headers S1..S8|G - VIN - S", add(MB(-13, 0, 9), (0, 0, 28))),
+        ("PCA9685 servo headers|GND - V+ - PWM, S1 on channel 0", add(MB(-13, 0, 9), (0, 0, 28))),
         ("Power terminal + / -|from the buck (5 V)", add(MB(23, 16, 10), (0, 0, 28))),
         ("4 raised pads|lift the board over the servo tops", (20, -17, g.PLATE_T + g.PAD_H)),
     ], az=-145, el=30)
@@ -261,7 +261,7 @@ def main():
         it += leg_items(leg, ("coxa", "kneeservo"), offset={"coxa": e + (0, 0, -8), "kneeservo": e + (0, 0, -8)})
         labels.append((f"{NAME[leg].capitalize()}|hip {PIN[leg][0]}, knee {PIN[leg][1]}", add(knee_pt(leg), e + (0, 0, -8))))
     shot(it, "guide_05_wiring.png", "Step 5 - Wire, upload, centre the servos", labels + [
-        ("Servo plugs on S1..S8|brown on G, orange on S", MB(-13, 0, 9)),
+        ("Servo plugs on channels 0..7|brown on GND, orange on PWM", MB(-13, 0, 9)),
         ("Flash the .hex, switch on|all 8 servos go to 90 deg + 2 chirps", MB(0, g.mb_hw.SOCKET_Y, g.mb_hw.MB_TOP)),
         ("Hips + legs NOT fitted yet|leave it switched on for steps 6-7", (-40, 0, g.PLATE_T)),
     ], az=-90, el=70)

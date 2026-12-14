@@ -108,7 +108,7 @@ def main():
     e(f'<rect width="{SHEET_W}" height="{SHEET_H}" fill="#fff"/>')
     e(f'<rect x="12" y="12" width="{SHEET_W - 24}" height="{SHEET_H - 24}" fill="none" stroke="#37474f" stroke-width="2"/>')
     t(40, 54, "NAFSAN SPIDER V1 (micro:bit) — 2D Design Sheet", 36, "start", "bold", "#e65100")
-    t(40, 92, "4-legged Bluetooth walking robot · micro:bit V2 + micro:Driver (DFR0548) · 8× SG90 · HC-SR04P eyes   —   "
+    t(40, 92, "4-legged Bluetooth walking robot · micro:bit V2 + PCA9685 · 8× SG90 · HC-SR04P eyes   —   "
               f"views drawn to scale (1 mm = {S} px), standing at the neutral pose (all servos 90°), "
               "all dimensions in mm, numbers = parts list", 18, "start", "normal", "#546e7a")
 
@@ -206,7 +206,7 @@ def main():
                                    ("top", cx("FL", (g.R_KNEE - 6, 0, g.Z_KN + 6)), 60, -40)]),
         (8, "Leg (printed) ×4", [("top", lg("RR", g.ELBOW[0] - 4, g.ELBOW[1]), 0, 60),
                                  ("side", lg("FR", (g.ELBOW[0] + g.FOOT[0]) / 2, (g.ELBOW[1] + g.FOOT[1]) / 2, g.HORN_T), 50, 10)]),
-        (9, "micro:Driver + micro:bit V2", [("inside", (-12, 18, zb + 10), -60, -40),
+        (9, "electronics carrier + micro:bit V2", [("inside", (-12, 18, zb + 10), -60, -40),
                                             ("rear", (-22, 10, zb + 30), 50, -60)]),
         (10, "2 × 18650 battery holder", [("under", (-24, 10, -g.BATT[2]), -10, -70)]),
         (11, "5 V 3 A buck converter", [("under", (4, -34, -6), 60, 40)]),
@@ -251,7 +251,7 @@ def main():
     e(f'<rect x="{bx0}" y="{by0 - 30}" width="{iso_w}" height="235" rx="8" fill="#fff8f2" stroke="#ffcc80" stroke-width="1.5"/>')
     t(bx0 + 18, by0 - 10, "SERVO MAP  ·  BRANDING (14)", 16, "start", "bold", "#e65100")
     pins = "   ·   ".join(f"{k} hip {a} / knee {b}" for k, (a, b) in PIN.items())
-    notes = [f"Servo plugs on the micro:Driver headers (G-VIN-S):  {pins}",
+    notes = [f"Servo plugs on the PCA9685 (GND-V+-PWM, channel = S-1):  {pins}",
              "FL / FR = front-left / front-right, RL / RR = rear-left / rear-right (seen from above, head forward).",
              "All 4 hip parts and all 4 legs are identical: print 4 of each, no left / right versions.",
              "NAFSAN / SPIDER V1 engraved 0.8 mm into the roof - fill with white paint or a paint marker, wipe clean.",

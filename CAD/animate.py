@@ -277,7 +277,7 @@ class Model:
         self.static = {"plate": (tri(g.body_plate()), g.DARK), "shell": (tri(g.body_shell()), g.ORANGE)}
         for n in ("battery", "buck", "sr04", "switch", "shell_screws"):
             self.static[n] = (tri(sh[n]), col[n])
-        for i, (m, c) in enumerate(g.board_detail()):        # micro:Driver + micro:bit, in true colours
+        for i, (m, c) in enumerate(g.board_detail()):        # electronics carrier + micro:bit, in true colours
             self.static[f"board:{i}"] = (tri(m), c)
         self.static["hipservos"] = (np.concatenate([tri(sh[f"hipservo_{l}"]) for l in g.LEGS]), g.BLUE)
         self.horn = tri([m for n, m in g.sg90(horn_ang=0.0) if n == "horn"][0])
@@ -589,7 +589,7 @@ def overlay(img, t, tk):
             d.text((70, y0 + 16), "NAFSAN", font=F_SUB, fill=ACCENT + (a,))
             d.text((66, y0 + 38), "SPIDER V1", font=F_BIG, fill=INK + (a,))
             sub = ("3D-printed 4-legged walking robot  ·  micro:bit edition" if t < 5.0 else
-                   "micro:bit V2 + micro:Driver  ·  8 × SG90  ·  HC-SR04P  ·  phone app")
+                   "micro:bit V2 + PCA9685  ·  8 × SG90  ·  HC-SR04P  ·  phone app")
             d.text((70, y0 + 114), sub, font=F_SUB if t < 5.0 else F_SMALL, fill=(84, 110, 122, a))
             if t < 5.0:
                 b = int(a * clamp((t - 0.9) / 0.4, 0, 1))

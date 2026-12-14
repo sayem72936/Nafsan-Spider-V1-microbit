@@ -21,6 +21,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spider_generator as g          # noqa: E402
+import lego                           # noqa: E402
 
 TOL = 0.5          # mm3 of overlap that counts as "touching"
 HIP_RANGE = (-40.0, 40.0)             # must match HIP_MIN / HIP_MAX in MakeCode/robot.ts
@@ -155,7 +156,7 @@ def static_groups():
 
 
 def static_check():
-    # micro:Driver (DFR0548) + micro:bit standing in its socket
+    # electronics carrier (PCA9685) + micro:bit standing in its socket
     G = static_groups()
     bad = 0
     for a, b in itertools.combinations(G, 2):
@@ -163,10 +164,10 @@ def static_check():
         if v > TOL and (a, b) not in EXPECTED and (b, a) not in EXPECTED:
             bad += 1
             print(f"       clash {a} x {b}: {v:.1f} mm3")
-    report("assembled robot: no clashes between body, shell, servos, battery, micro:Driver + micro:bit, screws",
+    report("assembled robot: no clashes between body, shell, servos, battery, electronics carrier + micro:bit, screws",
            bad == 0)
     gap = G["switch"].min_gap(G["board"], 20)
-    report("power switch clears the micro:Driver and its plugs", gap >= 2.0, f"{gap:.1f} mm")
+    report("power switch clears the electronics carrier and its plugs", gap >= 2.0, f"{gap:.1f} mm")
     env = g.mb_hw.envelope(g.MB_CX, g.MB_CY, g.Z_MB, g.MB_ROT)
     v = vol(env, G["shell"])
     report("servo plugs and the micro:bit (with buttons / USB) clear the shell", v < TOL, f"{v:.2f} mm3")
@@ -210,6 +211,17 @@ def motion_check():
         report(f"legs {a} and {b} never touch", worst < TOL, f"worst {worst:.2f} mm3")
 
 
+def lego_check():
+    """2 x 4 brick on the sunk roof studs and in the under sockets, against everything that moves."""
+    others = list(g.hw_static())
+    for leg in g.LEGS:
+        for h in np.arange(HIP_RANGE[0], HIP_RANGE[1] + 0.1, 10.0):
+            for k in (KNEE_RANGE[0], 0.0, KNEE_RANGE[1]):
+                others.append((f"leg {leg} hip {h:+.0f} knee {k:+.0f}", g.union(list(g.leg_assembly(leg, h, k).values()))))
+    lego.mount_checks(report, g.body_shell(), g.ROOF_MOUNT, g.PLATE_T + g.SHELL_H, g.body_plate(), g.UNDER_MOUNT,
+                      0.0, sunk=True, others=others)
+
+
 # ---------------------------------------------------------------- 5. standing
 def stand_check():
     feet = [g.foot_point(l)[2] for l in g.LEGS]
@@ -237,6 +249,7 @@ if __name__ == "__main__":
     static_check()
     print("4. Leg motion (whole firmware range)")
     motion_check()
+    lego_check()
     print("5. Standing")
     stand_check()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} checks passed")

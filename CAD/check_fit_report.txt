@@ -1,6 +1,6 @@
 1. Printed parts
-  OK   body plate  is one solid piece  42.9 cm3, 1 piece(s)
-  OK   body shell  is one solid piece  44.2 cm3, 1 piece(s)
+  OK   body plate  is one solid piece  41.6 cm3, 1 piece(s)
+  OK   body shell  is one solid piece  44.3 cm3, 1 piece(s)
   OK   hip         is one solid piece  5.6 cm3, 1 piece(s)
   OK   leg         is one solid piece  7.2 cm3, 1 piece(s)
 2. Fits
@@ -28,16 +28,16 @@
   OK   hip horn screw reachable from above
   OK   knee horn screw reachable from outside
   OK   shell sits on the plate
-  OK   shell screw (+20, +34) plate hole / post hole line up  0.00 / 0.00 mm off
-  OK   shell screw (+20, -34) plate hole / post hole line up  0.00 / 0.00 mm off
-  OK   shell screw (-20, +34) plate hole / post hole line up  0.00 / 0.00 mm off
-  OK   shell screw (-20, -34) plate hole / post hole line up  0.00 / 0.00 mm off
+  OK   shell screw (+28, +38) plate hole / post hole line up  0.00 / 0.00 mm off
+  OK   shell screw (+28, -38) plate hole / post hole line up  0.00 / 0.00 mm off
+  OK   shell screw (-28, +38) plate hole / post hole line up  0.00 / 0.04 mm off
+  OK   shell screw (-28, -38) plate hole / post hole line up  0.00 / 0.04 mm off
   OK   HC-SR04 slides into the head grooves  max overlap 0.00 mm3
   OK   HC-SR04 is held (moving 0.6-0.8 mm any way hits the shell or the stop)  min 12.60 mm3
   OK   eyes stick out of the head  4.0 mm
 3. Assembled robot
-  OK   assembled robot: no clashes between body, shell, servos, battery, micro:Driver + micro:bit, screws
-  OK   power switch clears the micro:Driver and its plugs  17.9 mm
+  OK   assembled robot: no clashes between body, shell, servos, battery, electronics carrier + micro:bit, screws
+  OK   power switch clears the electronics carrier and its plugs  16.4 mm
   OK   servo plugs and the micro:bit (with buttons / USB) clear the shell  0.00 mm3
   OK   micro:bit top edge is level with the roof slot (USB reachable from above)  +1.5 mm
 4. Leg motion (whole firmware range)
@@ -49,11 +49,19 @@
   OK   legs FL and RL never touch  worst 0.00 mm3
   OK   legs FR and RR never touch  worst 0.00 mm3
   OK   legs RL and RR never touch  worst 0.00 mm3
+  OK   roof studs: 8 points (2 x 4) on the 8 mm brick grid
+  OK   under sockets: 8 points (2 x 4) on the 8 mm brick grid
+  OK   roof under the 2 x 4 studs is flat and solid (studs sunk in a pocket, tops flush)  100.0 %
+  OK   floor over the 2 x 4 sockets is solid (blind holes)  100.0 %
+  OK   2 x 4 brick clicks onto the roof studs and sits flat  0.00 mm3
+  OK   2 x 4 brick in the under sockets sits flat on the floor  0.00 mm3
+  OK   2 x 4 brick on the roof mount is clear of the rest of the robot  118 parts / poses tested
+  OK   2 x 4 brick on the under mount is clear of the rest of the robot  118 parts / poses tested
 5. Standing
   OK   all 4 feet on the ground at the neutral pose  foot z = -40.00
   OK   battery and body clear the ground when standing  19.0 mm
   OK   foot lifts high enough to step (knee at its lift limit)  41.9 mm
   OK   knee at its push limit raises the body  feet go -10.4 mm lower -> body up
 
-51/51 checks passed
+59/59 checks passed
 ALL CHECKS PASSED

@@ -25,7 +25,7 @@ CFG = {
                   "  REAR-LEFT   hip S5 · knee S6      REAR-RIGHT  hip S7 · knee S8",
                   "Hip servo (in the body plate) swings the leg forward / back.",
                   "Knee servo (on the hip part) lifts the leg.",
-                  "HC-SR04P: VCC → 3V3, TRIG → P1, ECHO → P2, GND → G",
+                  "HC-SR04P: VCC → 3V, TRIG → P1, ECHO → P2, GND → GND",
                   "micro:bit display faces the rear window of the shell."],
 }
 
